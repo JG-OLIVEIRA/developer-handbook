@@ -78,20 +78,6 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 a 7, a 
 
 ---
 
-## Repositórios
-
-Meus repositórios em que os temas desta trilha aparecem na prática.
-
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`auth-service`](https://github.com/JG-OLIVEIRA/auth-service) | Cadastro e login com JWT, papéis de usuário e senhas com Argon2. | 2 |
-| [`api-gateway`](https://github.com/JG-OLIVEIRA/api-gateway) | Validação no gateway dos tokens JWT emitidos pelo Keycloak. | 2 |
-| [`currency-converter`](https://github.com/JG-OLIVEIRA/currency-converter) | Autenticação por chave de API no cabeçalho `X-API-Key`, com histórico por usuário. | 1 |
-| [`order-service`](https://github.com/JG-OLIVEIRA/order-service) | Publicação de eventos de pedido no Kafka, com tracing. | 6 e 7 |
-| [`notification-service`](https://github.com/JG-OLIVEIRA/notification-service) | Consumo dos eventos de pedido no Kafka, com tracing. | 6 e 7 |
-
----
-
 ## Projetos práticos
 
 Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio e use sempre dados fictícios.

@@ -36,7 +36,7 @@ Siga a ordem da tabela: o item 1 cobre os fundamentos; os itens 2 a 4, a impleme
 
 - 🎥 [Spring Boot 3: Circuit Breakers using Resilience4J](https://www.youtube.com/watch?v=3-ChrD3Zosg) `EN`\
   Uso de circuit breakers com Resilience4j.
-  > **Nota:** o material usa uma versão anterior do Spring Boot. Os repositórios mais novos usam a 4, então confira os nomes dos starters.
+  > **Nota:** o material usa uma versão anterior do Spring Boot. Se o seu projeto usar a 4, confira os nomes dos starters.
 - 📄 [Resilience4j: Getting Started (Spring Boot)](https://resilience4j.readme.io/docs/getting-started-3) `EN`\
   Configuração, anotações, métodos de fallback e ordem dos aspectos.
 
@@ -46,19 +46,17 @@ Siga a ordem da tabela: o item 1 cobre os fundamentos; os itens 2 a 4, a impleme
   Configuração passo a passo do monitoramento de uma aplicação Spring.
 - 📄 [Observability with Spring Boot 3](https://spring.io/blog/2022/10/12/observability-with-spring-boot-3/) `EN`\
   Métricas, logs e traces com a Observation API do Micrometer.
-  > **Nota:** o material usa uma versão anterior do Spring Boot. Os repositórios mais novos usam a 4, então confira os nomes dos starters.
+  > **Nota:** o material usa uma versão anterior do Spring Boot. Se o seu projeto usar a 4, confira os nomes dos starters.
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`api-gateway`](https://github.com/JG-OLIVEIRA/api-gateway) | Roteamento com Spring Cloud Gateway MVC, JWT do Keycloak, circuit breaker com rota de fallback e observabilidade. | 2 a 4 |
-| [`order-service`](https://github.com/JG-OLIVEIRA/order-service) | Consulta síncrona ao estoque com `@CircuitBreaker` e `@Retry`. | 3 e 4 |
-| [`inventory-service`](https://github.com/JG-OLIVEIRA/inventory-service) | Serviço consultado pelos pedidos, com métricas, logs e traces. | 4 |
-| [`product-service`](https://github.com/JG-OLIVEIRA/product-service) | Catálogo de produtos, com métricas, logs e traces. | 4 |
-| [`notification-service`](https://github.com/JG-OLIVEIRA/notification-service) | Consumidor de eventos com observação ativada no listener do Kafka. | 4 |
-| [`popverse-platform`](https://github.com/JG-OLIVEIRA/popverse-platform) | Reúne o gateway e os quatro serviços em um projeto Maven com vários módulos. | 1 a 4 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `monolith-splitter` | Um monólito pequeno de biblioteca do qual se extrai um serviço por vez, com as decisões registradas em ADRs. | 1 |
+| `chaos-lab` | Dois serviços com latência e falhas injetadas, comparando timeout, retry, circuit breaker e bulkhead sob carga. | 3 |
+| `slo-dashboard` | Serviço com SLOs definidos, painel de latência e erros e um alerta que leva do gráfico ao trace da requisição. | 4 |
+| `ticket-booking` | Venda de ingressos com gateway autenticado e serviços de eventos, reservas e pagamentos, usando saga com compensação quando o pagamento falha. | 1 a 4 |

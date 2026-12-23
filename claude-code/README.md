@@ -46,13 +46,13 @@ Siga a ordem da tabela: o item 1 cobre os fundamentos; os itens 2 a 4, a impleme
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`claude-code-academy`](https://github.com/JG-OLIVEIRA/claude-code-academy) | Quiz de verdadeiro ou falso sobre o Claude Code, em quatro trilhas, do iniciante ao especialista. | 1 a 4 |
-| [`weather-app`](https://github.com/JG-OLIVEIRA/weather-app) | Projeto com `CLAUDE.md` e skills próprias, como a que consulta o clima por scripts. | 2 e 3 |
-| [`snake-game`](https://github.com/JG-OLIVEIRA/snake-game) | Projeto pequeno guiado por um PRD e um `CLAUDE.md`. | 1 |
-| [`dashboard-world-cup`](https://github.com/JG-OLIVEIRA/dashboard-world-cup) | Dashboard gerado a partir de um único prompt, registrado no README. | 1 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `commit-guard` | Hook que bloqueia commits com segredos ou direto na `main`, com a configuração versionada no projeto. | 1 e 4 |
+| `release-notes-skill` | Skill que lê o histórico do Git e escreve as notas da versão em um formato fixo, com um script de apoio. | 2 e 3 |
+| `review-crew` | Subagentes de segurança, testes e legibilidade que revisam um diff e entregam um relatório único. | 2 e 3 |
+| `team-toolkit-plugin` | Plugin que reúne skills, subagentes e hooks e pode ser instalado em qualquer projeto. | 1 a 4 |

@@ -48,11 +48,13 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 e 4, a 
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`snake-game`](https://github.com/JG-OLIVEIRA/snake-game) | Jogo da cobrinha em canvas, com HTML, CSS e JavaScript puros e recorde no `localStorage`. | 1 |
-| [`claude-code-academy`](https://github.com/JG-OLIVEIRA/claude-code-academy) | Quiz em Next.js e TypeScript, com magic link, ranking e row level security no Supabase. | 2 a 4 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `markdown-notes` | Bloco de notas com visualização de Markdown ao vivo, busca e dados no `localStorage`, sem framework. | 1 |
+| `typed-form-kit` | Biblioteca pequena de validação de formulários em TypeScript, em que o tipo dos dados é inferido das regras. | 1 e 2 |
+| `dev-blog` | Blog em Next.js com páginas estáticas, rotas dinâmicas, busca e metadados para SEO. | 2 e 3 |
+| `shared-expenses` | Divisão de despesas entre grupos em Next.js e Supabase, com convites, atualização em tempo real e acesso restrito aos membros por row level security. | 1 a 4 |

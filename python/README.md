@@ -51,13 +51,13 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 a 5, a 
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`python-exercises`](https://github.com/JG-OLIVEIRA/python-exercises) | Exercícios curtos com tema de futebol, das variáveis a `*args` e `**kwargs`. | 1 e 2 |
-| [`basic-calculator`](https://github.com/JG-OLIVEIRA/basic-calculator) | Calculadora em Tkinter que avalia expressões com `ast`, sem `eval`. | 1 a 3 |
-| [`weather-app`](https://github.com/JG-OLIVEIRA/weather-app) | Previsão do tempo com a API do OpenWeather e interface em Streamlit. | 4 e 5 |
-| [`dashboard-world-cup`](https://github.com/JG-OLIVEIRA/dashboard-world-cup) | Dashboard das Copas de 1930 a 2014 com Streamlit, Pandas e Plotly. | 5 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `log-analyzer` | Script que lê um arquivo de log e mostra os erros mais frequentes e os horários de pico, usando dicionários, conjuntos e funções puras. | 1 e 2 |
+| `pomodoro-timer` | Cronômetro em Tkinter com ciclos configuráveis e histórico salvo em JSON. | 1 a 3 |
+| `github-stats-cli` | Ferramenta que consulta a API do GitHub com paginação, cache local e tratamento do limite de requisições. | 1, 2 e 4 |
+| `city-bikes-monitor` | Dashboard em Streamlit com dados de uma API pública de bicicletas compartilhadas, com mapa, filtros e cache. | 1, 2, 4 e 5 |

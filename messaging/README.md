@@ -49,13 +49,13 @@ Siga a ordem da tabela: o item 1 cobre os fundamentos; os itens 2 a 4, a impleme
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`auth-service`](https://github.com/JG-OLIVEIRA/auth-service) | Publica no RabbitMQ a mensagem de boas-vindas após o cadastro do usuário. | 1 e 2 |
-| [`email-service`](https://github.com/JG-OLIVEIRA/email-service) | Consome a fila do RabbitMQ com `@RabbitListener` e envia o email. | 1 e 2 |
-| [`order-service`](https://github.com/JG-OLIVEIRA/order-service) | Publica o evento `order-placed` no Kafka, serializado em Avro. | 1, 3 e 4 |
-| [`notification-service`](https://github.com/JG-OLIVEIRA/notification-service) | Consome `order-placed` com `@KafkaListener` e envia a confirmação por email. | 1, 3 e 4 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `retry-dlq-lab` | Fila no RabbitMQ com novas tentativas, espera crescente e dead letter queue, além de um comando para reprocessar as mensagens. | 1 e 2 |
+| `live-auction` | Leilão com lances no Kafka, particionados por item para garantir a ordem, e consumidores idempotentes. | 1 e 3 |
+| `schema-evolution-lab` | Um evento em Avro que evolui em três versões, com testes de compatibilidade no Schema Registry e consumidores antigos ainda funcionando. | 3 e 4 |
+| `fleet-tracker` | Rastreamento de veículos com posições em Avro no Kafka e alertas de velocidade enviados por filas do RabbitMQ. | 1 a 4 |

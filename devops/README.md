@@ -58,12 +58,13 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 a 5, a 
 
 ---
 
-## Repositórios
+## Projetos práticos
 
-Meus repositórios em que os temas desta trilha aparecem na prática.
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio.
 
-| Repositório | O que pratica | Seções |
-|-------------|---------------|--------|
-| [`auth-service`](https://github.com/JG-OLIVEIRA/auth-service) | Workflow que envia a imagem ao ECR com OIDC e faz o deploy na EC2 por SSH. | 1, 2 e 4 |
-| [`auth-service-infra`](https://github.com/JG-OLIVEIRA/auth-service-infra) | EC2, security group e ECR em Terraform, com estado no S3 e workflow de plan, apply e destroy. | 2, 4 e 5 |
-| [`popverse-platform`](https://github.com/JG-OLIVEIRA/popverse-platform) | Docker Compose com toda a infraestrutura e manifests de Kubernetes para um cluster kind. | 1 e 3 |
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `tiny-image-lab` | Uma mesma API empacotada de três formas, comparando tamanho e tempo de build, com multi-stage, usuário sem root e healthcheck. | 1 |
+| `reusable-pipelines` | Workflows reutilizáveis de build, testes e análise de vulnerabilidades da imagem, consumidos por outro repositório. | 1 e 2 |
+| `zero-downtime-k8s` | Aplicação com probes, limites de recursos, autoscaling e rolling update, com um teste de carga que prova que nenhuma requisição falha no deploy. | 1 e 3 |
+| `preview-environments` | Ambiente temporário na AWS para cada pull request, criado com Terraform e destruído quando o PR é fechado. | 1, 2, 4 e 5 |
