@@ -78,6 +78,45 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 a 7, a 
 
 ---
 
+## Repositórios
+
+Meus repositórios em que os temas desta trilha aparecem na prática.
+
+| Repositório | O que pratica | Seções |
+|-------------|---------------|--------|
+| [`auth-service`](https://github.com/JG-OLIVEIRA/auth-service) | Cadastro e login com JWT, papéis de usuário e senhas com Argon2. | 2 |
+| [`api-gateway`](https://github.com/JG-OLIVEIRA/api-gateway) | Validação no gateway dos tokens JWT emitidos pelo Keycloak. | 2 |
+| [`currency-converter`](https://github.com/JG-OLIVEIRA/currency-converter) | Autenticação por chave de API no cabeçalho `X-API-Key`, com histórico por usuário. | 1 |
+| [`order-service`](https://github.com/JG-OLIVEIRA/order-service) | Publicação de eventos de pedido no Kafka, com tracing. | 6 e 7 |
+| [`notification-service`](https://github.com/JG-OLIVEIRA/notification-service) | Consumo dos eventos de pedido no Kafka, com tracing. | 6 e 7 |
+
+---
+
+## Projetos práticos
+
+Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um em um repositório próprio e use sempre dados fictícios.
+
+| Projeto | O que construir | Seções |
+|---------|-----------------|--------|
+| `broken-api-lab` | API de contas com uma falha de BOLA, um teste que a explora e a correção. | 1 e 2 |
+| `safe-logging-starter` | Starter Spring Boot que mascara CPF, tokens e senhas e inclui o `traceId` em cada log. | 6 |
+| `credential-rate-limiter` | Filtro com Bucket4j e Redis que limita por `client_id` e responde `429` com `Retry-After`. | 2 e 3 |
+| `zero-trust-services` | Dois serviços que se comunicam com mTLS e `client_credentials`, com testes de certificado inválido, token expirado e escopo errado. | 2 e 5 |
+| `mini-pix-psp` | PSP simulado com cobranças Pix, QR Code, `txid` único por recebedor e eventos no Kafka. | 1 a 7 |
+
+### Etapas do `mini-pix-psp`
+
+É o projeto principal, pois cobre a trilha inteira. Cada etapa já funciona sozinha:
+
+1. **Cobranças:** `POST /cob` e `GET /cob/{txid}`, com PostgreSQL e `txid` único por recebedor.
+2. **Autorização:** OAuth2 com JWT. O recebedor vem do token, e um teste prova que um cliente não lê a cobrança de outro.
+3. **Proteção:** rate limit por credencial com Redis.
+4. **Eventos:** o pagamento simulado publica `pix.recebido` no Kafka, e um consumidor idempotente envia o webhook ao recebedor.
+5. **Observabilidade:** logs mascarados e o mesmo `traceId` da requisição HTTP até o consumidor.
+6. **Endurecimento:** mTLS entre serviços e segredos fora do código.
+
+---
+
 ## Leitura geral
 
 - 📄 [API Security Best Practices (GeeksforGeeks)](https://www.geeksforgeeks.org/blogs/api-security-best-practices) `EN`

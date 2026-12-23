@@ -20,6 +20,8 @@ When the user says they want to learn or study a programming subject, build a st
 ## Track format
 
 - Structure: `# <Assunto>: trilha de estudos`, a one-line description, "Ordem sugerida" (a sentence on the order, the table, and the legend), the numbered sections, and an optional "Leitura geral" at the end for material that fits no section. "Leitura geral" is not in the table.
+- An optional, unnumbered "Repositórios" section goes after the numbered sections and before "Projetos práticos", and is not in the "Ordem sugerida" table. It links the user's existing GitHub repositories that practice the subject, in a table (`Repositório`, `O que pratica`, `Seções`). Describe only what the repository's code actually does, and update the section numbers when sections are renumbered.
+- An optional, unnumbered "Projetos práticos" section goes after the numbered sections and before "Leitura geral", and is not in the "Ordem sugerida" table. It has its own table (`Projeto`, `O que construir`, `Seções`), ordered from simplest to most complete, where `Seções` lists the section numbers each project practices; update them when sections are renumbered. Project names are in English kebab-case, in backticks (e.g. `mini-pix-psp`); descriptions are in Portuguese. The project code lives in separate repositories, never here.
 - The "Ordem sugerida" table (`#`, `Tema`, `Finalidade`) links to the numbered `##` sections by heading anchor. When adding, renaming, or reordering a section, update the table row, its anchor (accents are kept, e.g. `#1-segurança-de-apis`), and the sentence above the table that says which items are "Fundamentos" and which are "Implementação".
 - Each entry has this form, with a trailing `\` as the line break before the description:
 
