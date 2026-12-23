@@ -4,18 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Documentation-only repository of study tracks on programming topics, written in Brazilian Portuguese. There is no source code, build, linter, or test suite. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`); there is no root README.
+Documentation-only repository of study tracks on programming topics, written in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`), and the root `README.md` is the index of all tracks: update it whenever a track is added, renamed, removed, or changes scope.
 
 ## Creating a study track
 
-When the user says they want to learn or study a programming subject, build a study track for it modeled on `api-security/README.md`:
+When the user wants to learn or study a programming subject, or to add or refresh materials in a track, use the `study-track` skill (`.claude/skills/study-track/SKILL.md`). It covers the whole process: scope, search, link verification, writing, projects, and the root index.
 
-1. If the subject is too broad to scope, or the user's level or goal would change the selection, ask briefly first. Otherwise proceed.
-2. Check whether an existing track already covers the subject; if so, extend it instead of creating another. Frameworks belong in their language's track (e.g. Spring Boot in `java`), and specific patterns in the broader subject's track (e.g. hexagonal architecture in `software-architecture`).
-3. Search the web for materials. Never write links from memory: include only URLs found in the search, and confirm that each one opens and that its title, language, and content match the entry. If something could not be confirmed, tell the user.
-4. Prefer a few good materials per section over long lists. Look for Portuguese material first, and use English when it is better or the only option. Favor official documentation for readings.
-5. Order sections from fundamentals to implementation, so each one relies only on earlier ones.
-6. Save it to `<topic-in-english-kebab-case>/README.md`.
+After any manual edit to a track, run `python .claude/skills/study-track/scripts/check_format.py`.
 
 ## Track format
 

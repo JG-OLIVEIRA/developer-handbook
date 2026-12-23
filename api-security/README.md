@@ -105,4 +105,5 @@ Projetos para aplicar a trilha, do mais simples ao mais completo. Crie cada um e
 
 ## Leitura geral
 
-- 📄 [API Security Best Practices (GeeksforGeeks)](https://www.geeksforgeeks.org/blogs/api-security-best-practices) `EN`
+- 📄 [API Security Best Practices (GeeksforGeeks)](https://www.geeksforgeeks.org/blogs/api-security-best-practices) `EN`\
+  Visão geral das dez vulnerabilidades mais comuns em APIs e dos conceitos centrais de proteção.
