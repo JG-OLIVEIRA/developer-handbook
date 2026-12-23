@@ -31,9 +31,9 @@ Siga a ordem da tabela: os itens 1 e 2 cobrem os fundamentos; os itens 3 a 7, a 
 
 - 🎥 [Implementando um servidor de autorização OAuth2 na prática](https://www.youtube.com/watch?v=alv0YgPDdOQ) `PT`\
   Fluxo `client_credentials` entre microsserviços e o que o token carrega (claims, `client_id`).
-- 🎥 [Como implementar JWT no Spring Boot seguindo a RFC 8725](https://www.youtube.com/watch?v=sGCPBoCf4Bk) `EN`\
+- 🎥 [Como implementar JWT no Spring Boot seguindo a RFC 8725](https://www.youtube.com/watch?v=sGCPBoCf4Bk) `PT`\
   Validação correta da assinatura e das claims, com a identidade tirada do token e não de um ID na URL.
-- 🎥 [Autenticação e autorização no Spring Boot 3 com JWT](https://www.youtube.com/watch?v=fKZH5RzmMvc) `EN`\
+- 🎥 [Autenticação e autorização no Spring Boot 3 com JWT](https://www.youtube.com/watch?v=fKZH5RzmMvc) `PT`\
   Versão mais básica do mesmo assunto.
 - 🎥 [Mutual TLS (mTLS) Explained](https://www.youtube.com/watch?v=IN8XJECcL_A) `EN`\
   Introdução ao mTLS.
