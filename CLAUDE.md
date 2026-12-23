@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Documentation-only repository of study tracks on programming topics, written in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`), and the root `README.md` is the index of all tracks: update it whenever a track is added, renamed, removed, or changes scope.
+Documentation-only repository of study tracks on programming topics, written in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`), and the root `README.md` explains what the repository is, how to use the `study-track` skill and how it works. It does not list the tracks: update it when the skill's usage or process changes, not when a track does.
 
 ## Creating a study track
 
-When the user wants to learn or study a programming subject, or to add or refresh materials in a track, use the `study-track` skill (`.claude/skills/study-track/SKILL.md`). It covers the whole process: scope, search, link verification, writing, projects, and the root index.
+When the user wants to learn or study a programming subject, or to add or refresh materials in a track, use the `study-track` skill (`.claude/skills/study-track/SKILL.md`). It covers the whole process: scope, search, link verification, writing, and projects.
 
 After any manual edit to a track, run `python .claude/skills/study-track/scripts/check_format.py`.
 

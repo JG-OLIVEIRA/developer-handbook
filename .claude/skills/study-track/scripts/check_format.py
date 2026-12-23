@@ -1,4 +1,4 @@
-"""Checks every track against the format in CLAUDE.md, and the root index.
+"""Checks every track against the format in CLAUDE.md, and the links in the root README.
 
 Usage: python check_format.py
 """
@@ -44,15 +44,13 @@ def check_track(text):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    index = (ROOT / "README.md").read_text(encoding="utf-8")
+    root_readme = (ROOT / "README.md").read_text(encoding="utf-8")
     tracks = sorted(ROOT.glob("[!.]*/README.md"))
     report = []
     for path in tracks:
         name = path.parent.name
         report += [f"{name}: {p}" for p in check_track(path.read_text(encoding="utf-8"))]
-        if f"]({name}/README.md)" not in index:
-            report.append(f"{name}: missing from the root README.md")
-    for link in re.findall(r"\]\(([^)#:]+)\)", index):
+    for link in re.findall(r"\]\(([^)#:]+)\)", root_readme):
         if not (ROOT / link).exists():
             report.append(f"root README.md: broken link {link}")
     print("\n".join(report) or f"{len(tracks)} tracks OK")

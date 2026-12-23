@@ -1,67 +1,50 @@
 # Developer Handbook
 
-Trilhas de estudo sobre programação, com vídeos e leituras selecionados, em português sempre que possível, e projetos práticos para aplicar cada assunto.
+Um repositório de trilhas de estudo sobre programação, criadas e mantidas com uma skill do [Claude Code](https://code.claude.com/docs). Você diz o que quer aprender, e a skill pesquisa os materiais, confere cada link e escreve a trilha.
 
-## Trilhas
+Cada pasta da raiz é uma trilha. Dentro dela, o `README.md` traz:
 
-### Linguagens e desenvolvimento
+- uma ordem de estudo, dos fundamentos à implementação;
+- vídeos (🎥) e leituras (📄), de documentação oficial e de outras fontes, em português sempre que possível, com o idioma indicado por `PT` ou `EN`;
+- projetos práticos, do mais simples ao mais completo, para construir em repositórios próprios.
 
-| Trilha | O que cobre |
-|--------|-------------|
-| [Java](java/README.md) | Orientação a objetos, Maven, APIs REST com Spring Boot e JavaFX. |
-| [Python](python/README.md) | Fundamentos, funções, Tkinter, consumo de APIs e Streamlit. |
-| [Desenvolvimento web](web-development/README.md) | JavaScript, TypeScript, Next.js e Supabase. |
+## Como usar a skill
 
-### Arquitetura e sistemas distribuídos
+Você precisa do Claude Code e do Python 3.12 ou superior. Clone o repositório, abra o Claude Code na raiz e chame a skill `study-track`:
 
-| Trilha | O que cobre |
-|--------|-------------|
-| [Arquitetura de software](software-architecture/README.md) | Estilos, ADR e C4, DDD, hexagonal, monólito modular, eventos e ArchUnit. |
-| [Microsserviços](microservices/README.md) | API Gateway, resiliência e observabilidade. |
-| [Mensageria](messaging/README.md) | Filas e eventos, RabbitMQ, Kafka, Avro e Schema Registry. |
+| Comando | O que faz |
+|---------|-----------|
+| `/study-track Redis` | Cria uma trilha sobre o assunto ou amplia a que já o cobre. |
+| `/study-track usuario/repositorio` | Identifica os assuntos de um repositório do GitHub e adiciona os que faltam. |
+| `/study-track repos` | Analisa os seus repositórios e pergunta quais assuntos adicionar. |
 
-### Segurança, infraestrutura e ferramentas
+Também funciona pedir em linguagem natural: "quero aprender Redis", "adicione vídeos de Kafka" ou "criei um repo novo, adicione o assunto".
 
-| Trilha | O que cobre |
-|--------|-------------|
-| [Segurança de APIs](api-security/README.md) | OWASP, OAuth2, JWT, mTLS, rate limit, Pix, segredos e LGPD. |
-| [DevOps](devops/README.md) | Docker, GitHub Actions, Kubernetes, AWS e Terraform. |
-| [Claude Code](claude-code/README.md) | Primeiros passos, skills, subagentes, hooks e plugins. |
+O [GitHub CLI](https://cli.github.com) é opcional. Com `gh auth login`, a skill também enxerga os seus repositórios privados; sem ele, só os públicos.
 
-## Por onde começar
+## O que acontece por trás dos panos
 
-Para backend com Java, uma boa sequência é:
+1. **Origem do assunto.** Se você indicou um repositório, a skill lê o README, as linguagens e as dependências dele, sem executar o código, e compara os assuntos com as trilhas existentes.
+2. **Escopo.** Ela decide entre ampliar uma trilha e criar outra, e divide o assunto em seções, geralmente de 3 a 9, em que cada uma depende apenas das anteriores.
+3. **Busca.** Procura vídeos no YouTube, documentação oficial e materiais não oficiais, como guias, tutoriais e artigos, primeiro em português, com 2 ou 3 candidatos para cada vaga.
+4. **Verificação.** O script `check_links.py` abre os links e mostra dados como título, idioma, canal, data e descrição. O que não abre ou não corresponde ao assunto é descartado, assim como materiais não oficiais copiados, desatualizados ou que contradizem a documentação oficial.
+5. **Escrita.** Ficam de 2 a 4 materiais por seção, com a fonte das leituras não oficiais identificada e descrições baseadas no que foi verificado, e de 3 a 5 projetos práticos diferentes do que você já tem no GitHub.
+6. **Conferência.** O script `check_format.py` valida a numeração, as âncoras e o formato das entradas. No fim, a skill resume o que mudou e o que não conseguiu confirmar.
 
-1. [Java](java/README.md)
-2. [Arquitetura de software](software-architecture/README.md)
-3. [Mensageria](messaging/README.md)
-4. [Microsserviços](microservices/README.md)
-5. [Segurança de APIs](api-security/README.md)
+Os vídeos são avaliados pelo título e pela descrição, não assistidos. A skill também não faz commit sem você pedir: revise o resultado antes.
 
-[DevOps](devops/README.md) pode ser estudada em paralelo, a partir do momento em que você tiver uma API para publicar. As trilhas de Python, desenvolvimento web e Claude Code são independentes.
+## Onde fica cada coisa
 
-## Como usar uma trilha
+| Arquivo | Papel |
+|---------|-------|
+| [`SKILL.md`](.claude/skills/study-track/SKILL.md) | O processo que a skill segue. |
+| [`CLAUDE.md`](CLAUDE.md) | O formato das trilhas e as regras do repositório. |
+| [`check_links.py`](.claude/skills/study-track/scripts/check_links.py) | Mostra o que cada link realmente é. |
+| [`check_format.py`](.claude/skills/study-track/scripts/check_format.py) | Confere o formato de todas as trilhas. |
 
-- Siga a tabela "Ordem sugerida": cada seção depende apenas das anteriores.
-- Ao terminar as seções indicadas em um projeto prático, construa o projeto em um repositório próprio antes de seguir.
-- Nas listas, 🎥 é vídeo, 📄 é leitura, e `PT` ou `EN` é o idioma do material.
-
-## Como criar ou ampliar uma trilha
-
-O repositório inclui uma skill do [Claude Code](https://code.claude.com/docs) que busca os materiais, confere os links, escreve a trilha e atualiza este índice. Com o Claude Code aberto na raiz do projeto:
-
-```text
-/study-track Redis
-```
-
-Também funciona pedir em linguagem natural, como "quero aprender Redis".
-
-Os scripts de verificação podem ser usados separadamente e só precisam do Python 3.12 ou superior:
+Os scripts também podem ser usados sem a skill:
 
 ```bash
-# Mostra título, idioma e conteúdo de cada link de uma trilha
 python .claude/skills/study-track/scripts/check_links.py java/README.md
-
-# Confere o formato de todas as trilhas e deste índice
 python .claude/skills/study-track/scripts/check_format.py
 ```
