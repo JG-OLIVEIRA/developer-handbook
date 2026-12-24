@@ -1,6 +1,6 @@
 # Developer Handbook
 
-Um repositório de trilhas de estudo sobre programação, criadas e mantidas com uma skill do [Claude Code](https://code.claude.com/docs). Você diz o que quer aprender, e a skill pesquisa os materiais, confere cada link e escreve a trilha.
+Um repositório de trilhas de estudo sobre programação, criadas e mantidas com skills do [Claude Code](https://code.claude.com/docs). Você diz o que quer aprender, e uma skill pesquisa os materiais, confere cada link e escreve a trilha. Outra cria o repositório inicial dos projetos práticos, com PRD e requisitos.
 
 Cada pasta da raiz é uma trilha. Dentro dela, o `README.md` traz:
 
@@ -8,9 +8,27 @@ Cada pasta da raiz é uma trilha. Dentro dela, o `README.md` traz:
 - vídeos (🎥) e leituras (📄), de documentação oficial e de outras fontes, em português sempre que possível, com o idioma indicado por `PT` ou `EN`;
 - projetos práticos, do mais simples ao mais completo, para construir em repositórios próprios.
 
-## Como usar a skill de trilhas
+## Passo a passo
 
-Você precisa do Claude Code e do Python 3.12 ou superior. Clone o repositório, abra o Claude Code na raiz e chame a skill `study-track`:
+Do assunto novo ao projeto pronto para começar, com uma skill em cada etapa:
+
+| Passo | O que fazer | Skill |
+|-------|-------------|-------|
+| 1 | [Preparar o ambiente](#passo-1-prepare-o-ambiente) | |
+| 2 | [Criar a trilha](#passo-2-crie-a-trilha) | `/study-track` |
+| 3 | [Estudar e escolher um projeto](#passo-3-estude-e-escolha-um-projeto) | |
+| 4 | [Criar o repositório do projeto](#passo-4-crie-o-repositório-do-projeto) | `/project-kickoff` |
+| 5 | [Revisar e construir](#passo-5-revise-e-construa) | |
+
+### Passo 1: prepare o ambiente
+
+1. Instale o Claude Code, o Git e o Python 3.12 ou superior.
+2. Clone este repositório e abra o Claude Code na raiz dele.
+3. Opcional: instale o [GitHub CLI](https://cli.github.com) e rode `gh auth login`. Com ele, as skills enxergam os seus repositórios privados e podem publicar projetos quando você pedir.
+
+### Passo 2: crie a trilha
+
+Chame a skill `study-track` com o que você quer aprender:
 
 | Comando | O que faz |
 |---------|-----------|
@@ -18,29 +36,40 @@ Você precisa do Claude Code e do Python 3.12 ou superior. Clone o repositório,
 | `/study-track usuario/repositorio` | Identifica os assuntos de um repositório do GitHub e adiciona os que faltam. |
 | `/study-track repos` | Analisa os seus repositórios e pergunta quais assuntos adicionar. |
 
-Também funciona pedir em linguagem natural: "quero aprender Redis", "adicione vídeos de Kafka" ou "criei um repo novo, adicione o assunto".
+Também funciona pedir em linguagem natural: "quero aprender Redis" ou "adicione vídeos de Kafka".
 
-O [GitHub CLI](https://cli.github.com) é opcional. Com `gh auth login`, a skill também enxerga os seus repositórios privados; sem ele, só os públicos.
+Se a trilha que você quer já existe, vá direto ao passo 3.
 
-## Como começar um projeto
+### Passo 3: estude e escolha um projeto
 
-A skill `project-kickoff` cria o repositório inicial de um projeto prático, com a documentação escrita antes do código:
+1. Abra o `README.md` da pasta da trilha e siga a "Ordem sugerida".
+2. Em "Projetos práticos", escolha um projeto. A coluna `Seções` mostra o que estudar antes dele.
+
+### Passo 4: crie o repositório do projeto
+
+Chame a skill `project-kickoff` com o projeto escolhido ou com uma ideia sua:
 
 | Comando | O que faz |
 |---------|-----------|
 | `/project-kickoff mini-pix-psp` | Parte de um projeto sugerido em uma trilha. |
 | `/project-kickoff API de agendamento para barbearias` | Parte de uma ideia sua. |
 
-Ela pergunta só o que falta definir e cria uma pasta ao lado deste repositório, com `git init` e estes documentos:
+Ela pergunta só o que falta definir e cria uma pasta ao lado deste repositório, com `git init`, um `.gitignore` e estes documentos:
 
-- `README.md`: o que é o projeto e onde está cada documento;
-- `docs/prd.md`: problema, objetivos, usuários, escopo, métricas, premissas e riscos;
-- `docs/requirements.md`: regras de negócio, requisitos funcionais com critérios de aceite e requisitos não funcionais com metas mensuráveis;
-- `docs/architecture.md`: componentes, fluxo principal e dados;
-- `docs/adr/`: as decisões técnicas e seus motivos;
-- `docs/roadmap.md`: as etapas de entrega.
+| Arquivo | Conteúdo |
+|---------|----------|
+| `README.md` | O que é o projeto e onde está cada documento. |
+| `docs/prd.md` | Problema, objetivos, usuários, escopo, métricas, premissas e riscos. |
+| `docs/requirements.md` | Regras de negócio, requisitos funcionais e não funcionais. |
+| `docs/architecture.md` | Componentes, fluxo principal e dados. |
+| `docs/adr/` | Decisões técnicas e seus motivos. |
+| `docs/roadmap.md` | Etapas de entrega. |
 
-A skill não gera código, não faz commit e não publica no GitHub sem você pedir. Revise as premissas e as metas marcadas como `(proposta)` antes de começar.
+### Passo 5: revise e construa
+
+1. Revise as premissas do PRD e as metas marcadas como `(proposta)` nos requisitos.
+2. Faça o primeiro commit. A skill não faz commit nem publica no GitHub sem você pedir.
+3. Abra a pasta do projeto e comece pela etapa 1 do `docs/roadmap.md`. O código fica por sua conta: a skill só escreve a documentação.
 
 ## O que acontece por trás dos panos
 
