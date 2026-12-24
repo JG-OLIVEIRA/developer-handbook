@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Documentation-only repository of study tracks on programming topics, written in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`), and the root `README.md` explains what the repository is, how to use the `study-track` and `project-kickoff` skills and how they work. It does not list the tracks: update it when a skill's usage or process changes, not when a track does.
+Documentation-only repository of study tracks on programming topics, plus articles the user writes to explain and retain what they learned, all in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. Each topic lives in its own directory with a `README.md` (e.g. `api-security/README.md`), and the root `README.md` explains what the repository is, how to use the `study-track` and `project-kickoff` skills and how they work. It does not list the tracks: update it when a skill's usage or process changes, not when a track does.
 
 ## Creating a study track
 
@@ -15,6 +15,12 @@ After any manual edit to a track, run `python .claude/skills/study-track/scripts
 ## Starting a project
 
 When the user wants to start a practical project, or asks for the PRD, requirements or initial docs of a new one, use the `project-kickoff` skill (`.claude/skills/project-kickoff/SKILL.md`). It creates a separate repository next to this one, never inside it. The document templates are in its `templates/` directory.
+
+## Articles
+
+- Articles live in `<track>/articles/<subject-in-english-kebab-case>.md` (e.g. `java/articles/n-plus-one.md`), in the directory of the track they relate to. They do not follow the track format, and `check_format.py` does not check them.
+- The user writes them, as a way to learn by explaining. Do not write or rewrite an article unless asked. When asked to review one, point out technical errors, gaps and unclear passages and let the user fix them, keeping their voice.
+- Do not list the articles in the root `README.md` or add a section for them to the tracks.
 
 ## Track format
 

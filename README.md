@@ -8,6 +8,8 @@ Cada pasta da raiz é uma trilha. Dentro dela, o `README.md` traz:
 - vídeos (🎥) e leituras (📄), de documentação oficial e de outras fontes, em português sempre que possível, com o idioma indicado por `PT` ou `EN`;
 - projetos práticos, do mais simples ao mais completo, para construir em repositórios próprios.
 
+A pasta `articles/` de uma trilha, quando existe, guarda artigos que eu escrevo para explicar e fixar o que aprendi. Eles são escritos por mim, não pelas skills.
+
 ## Passo a passo
 
 Do assunto novo ao projeto pronto para começar, com uma skill em cada etapa:
