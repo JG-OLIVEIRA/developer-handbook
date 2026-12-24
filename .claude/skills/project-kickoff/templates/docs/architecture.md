@@ -43,3 +43,13 @@ sequenceDiagram
 | Requisito | Abordagem |
 |-----------|-----------|
 | <RNF-01> | <Abordagem> |
+
+## Estratégia de testes
+
+<!-- Only the levels the project needs, with tools that fit the stack. Performance and security tests come from the "Como verificar" column of the RNF. -->
+
+| Nível | O que cobre | Ferramenta |
+|-------|-------------|------------|
+| Unidade | <Regras de negócio, sem infraestrutura> | <Ferramenta> |
+| Integração | <Banco, mensageria e APIs externas simuladas> | <Ferramenta> |
+| Aceite | Critérios dos [requisitos](requirements.md), pela interface pública do sistema | <Ferramenta> |

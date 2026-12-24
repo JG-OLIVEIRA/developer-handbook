@@ -60,8 +60,8 @@ Ela pergunta só o que falta definir e cria uma pasta ao lado deste repositório
 |---------|----------|
 | `README.md` | O que é o projeto e onde está cada documento. |
 | `docs/prd.md` | Problema, objetivos, usuários, escopo, métricas, premissas e riscos. |
-| `docs/requirements.md` | Regras de negócio, requisitos funcionais e não funcionais. |
-| `docs/architecture.md` | Componentes, fluxo principal e dados. |
+| `docs/requirements.md` | Regras de negócio, requisitos funcionais com critérios de aceite e requisitos não funcionais. |
+| `docs/architecture.md` | Componentes, fluxo principal, dados e estratégia de testes. |
 | `docs/adr/` | Decisões técnicas e seus motivos. |
 | `docs/roadmap.md` | Etapas de entrega. |
 
@@ -69,7 +69,10 @@ Ela pergunta só o que falta definir e cria uma pasta ao lado deste repositório
 
 1. Revise as premissas do PRD e as metas marcadas como `(proposta)` nos requisitos.
 2. Faça o primeiro commit. A skill não faz commit nem publica no GitHub sem você pedir.
-3. Abra a pasta do projeto e comece pela etapa 1 do `docs/roadmap.md`. O código fica por sua conta: a skill só escreve a documentação.
+3. Abra a pasta do projeto e comece pela etapa 1 do `docs/roadmap.md`.
+4. Em cada etapa, escreva primeiro os testes de aceite a partir dos critérios de `docs/requirements.md` (`RF-01.1`, `RF-01.2`), veja-os falhar e implemente até passarem.
+
+O código e os testes ficam por sua conta: a skill só escreve a documentação.
 
 ## O que acontece por trás dos panos
 

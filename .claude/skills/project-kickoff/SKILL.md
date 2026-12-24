@@ -8,7 +8,7 @@ argument-hint: "[projeto de uma trilha | nome e ideia do projeto]"
 
 Project: $ARGUMENTS (if empty, take it from the conversation; if it is not there either, ask).
 
-The result is a local Git repository with documentation only. Do not generate application code, build files or CI: the user builds the project to learn. Documents are written in Brazilian Portuguese; the repository name, file names and code identifiers are in English.
+The result is a local Git repository with documentation only. Do not generate application code, tests, build files or CI: the user builds the project to learn. Documents are written in Brazilian Portuguese; the repository name, file names and code identifiers are in English.
 
 ## 1. Understand the project
 
@@ -32,7 +32,7 @@ Read the files in [`templates/`](templates/) and write them to the same paths in
 | `README.md` | What the project is, its status and links to the documents. |
 | `docs/prd.md` | Problem, goals, users, scope, metrics, assumptions and risks. |
 | `docs/requirements.md` | Business rules (`RN`), functional (`RF`) and non-functional (`RNF`) requirements. |
-| `docs/architecture.md` | Context, components, main flow, data and how the `RNF` are met. |
+| `docs/architecture.md` | Context, components, main flow, data, how the `RNF` are met and the test strategy. |
 | `docs/adr/0001-<decision>.md` | The first relevant technical decision, normally the stack or the architectural style. |
 | `docs/roadmap.md` | Stages that work on their own, each with its requirements and completion criteria. |
 
@@ -42,9 +42,10 @@ Replace every `<...>` placeholder and remove the HTML comments, which are instru
 
 Rules for the requirements:
 
-- **RF:** one observable behavior each, with a priority (`Must`, `Should`, `Could`) and acceptance criteria in "Dado / Quando / Então". Include the relevant failure cases, not only the happy path.
+- **RF:** one observable behavior each, with a priority (`Must`, `Should`, `Could`) and acceptance criteria in "Dado / Quando / Então", numbered under the requirement (`RF-01.1`, `RF-01.2`). Each criterion must be specific enough to become one automated test. Include the relevant failure cases, not only the happy path.
 - **RNF:** measurable, with a target and a way to verify it. "Deve ser rápido" is not a requirement; "p95 abaixo de 300 ms com 50 req/s, medido com k6" is. Targets the user did not give are proposals: mark them `(proposta)`.
 - **IDs** are stable and unique (`RF-01`, `RNF-01`, `RN-01`). The other documents refer to them instead of repeating the text.
+- **Tests:** the user writes them, starting each stage with its acceptance tests. The test strategy names the levels and tools for the chosen stack, and each stage of the roadmap is only complete when the criteria of its `Must` requirements have automated tests passing. Do not copy the criteria into `.feature` files unless the user wants to practice BDD.
 - Requirements say what the system does, not how. Technology choices go in the architecture and the ADRs, except for constraints imposed by the user or by the study goal.
 - Verify against official documentation any claim about a law, standard or external API (LGPD, Pix, OAuth), and link the source. If it could not be verified, say so in "Questões em aberto".
 - Use only fictitious data in examples, never real personal data or credentials.
@@ -54,7 +55,8 @@ Rules for the requirements:
 Before reporting, confirm in the new repository that:
 
 - no placeholder or template comment is left (search for `<!--` and for `<` followed by a letter outside code blocks);
-- every `RF` and `RNF` ID used in the other documents exists in `requirements.md`, and no ID is defined twice;
+- every `RF` and `RNF` ID used in the other documents exists in `requirements.md`, and no ID, including those of the criteria, is defined twice;
+- every `RF` has at least one numbered acceptance criterion, and every stage of the roadmap that has `Must` functional requirements has the acceptance test item;
 - every `Must` requirement is in some stage of the roadmap, and nothing listed as out of scope in the PRD appears as a requirement;
 - relative links point to files that exist.
 

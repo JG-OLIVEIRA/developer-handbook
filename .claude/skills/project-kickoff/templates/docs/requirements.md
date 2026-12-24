@@ -2,6 +2,8 @@
 
 Prioridades: `Must` (obrigatório na primeira versão), `Should` (importante, mas pode esperar) e `Could` (desejável). Os IDs não mudam nem são reaproveitados.
 
+Cada critério de aceite tem um ID próprio (`RF-01.1`) e vira pelo menos um teste automatizado, que cita esse ID no nome ou na descrição.
+
 ## Regras de negócio
 
 <!-- Optional. Rules of the domain that hold regardless of the system. -->
@@ -20,8 +22,8 @@ Prioridades: `Must` (obrigatório na primeira versão), `Should` (importante, ma
 
 **Regras:** RN-01
 
-- **Dado** <contexto>, **quando** <ação>, **então** <resultado observável>.
-- **Dado** <contexto de falha>, **quando** <ação>, **então** <erro esperado>.
+- **RF-01.1:** **dado** <contexto>, **quando** <ação>, **então** <resultado observável>.
+- **RF-01.2:** **dado** <contexto de falha>, **quando** <ação>, **então** <erro esperado>.
 
 ## Requisitos não funcionais
 
