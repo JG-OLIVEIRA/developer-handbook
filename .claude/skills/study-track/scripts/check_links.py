@@ -1,6 +1,8 @@
 """Shows what each link really is, so it can be compared with its entry.
 
-Usage: python check_links.py URL_OR_README [...]
+Usage: python check_links.py URL_OR_FILE [...]
+
+FILE#Track checks only the links of that track, e.g. "CONTENT.md#Java".
 """
 import html
 import json
@@ -73,7 +75,12 @@ def main():
         if arg.startswith("http"):
             urls.append(arg)
         else:
-            urls += re.findall(r"\]\((https?://[^)\s]+)\)", Path(arg).read_text(encoding="utf-8"))
+            name, _, track = arg.partition("#")
+            text = Path(name).read_text(encoding="utf-8")
+            if track:
+                match = re.search(rf"^## {re.escape(track)}\n(.*?)(?=^## |\Z)", text, re.S | re.M)
+                text = match[1] if match else sys.exit(f"track not found: {track}")
+            urls += re.findall(r"\]\((https?://[^)\s]+)\)", text)
     if not urls:
         sys.exit(__doc__)
     with ThreadPoolExecutor(max_workers=6) as pool:

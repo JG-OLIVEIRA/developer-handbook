@@ -12,7 +12,7 @@ The result is a local Git repository with documentation only. Do not generate ap
 
 ## 1. Understand the project
 
-- Search for the name in the "Projetos práticos" sections of the tracks (`*/README.md`). If it is there, use its description, its stages (if any) and the track sections it practices as the starting point.
+- Search for the name in the "Projetos práticos" sections of the tracks in `CONTENT.md`. If it is there, use its description, its stages (if any) and the track sections it practices as the starting point.
 - If it is the user's own idea, choose an English kebab-case name and say which one you chose.
 - Ask, in a single round of at most 4 questions, only what changes the documents and cannot be inferred: problem and users, scope of the first version, stack, constraints. Offer a recommended option for each. If the user already gave enough, do not ask.
 - Record what you had to assume in the "Premissas" section of the PRD. Never present an assumption as something the user decided.
