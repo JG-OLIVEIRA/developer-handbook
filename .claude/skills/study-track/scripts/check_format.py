@@ -1,4 +1,4 @@
-"""Checks CONTENT.md against the format in CLAUDE.md, and the relative links in README.md.
+"""Checks the tracks in README.md against the format in CLAUDE.md, and its relative links.
 
 Usage: python check_format.py
 """
@@ -8,6 +8,7 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
+TRACKS_HEADING = "# Trilhas de estudo\n"
 UNNUMBERED = {"Ordem sugerida", "Projetos práticos", "Leitura geral"}
 
 
@@ -49,8 +50,11 @@ def check_track(text):
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
-    content = (ROOT / "CONTENT.md").read_text(encoding="utf-8")
-    head, tracks = split_tracks(content)
+    content = (ROOT / "README.md").read_text(encoding="utf-8")
+    _, found, tracks_text = content.partition("\n" + TRACKS_HEADING)
+    if not found:
+        sys.exit(f"README.md: heading not found: {TRACKS_HEADING.strip()}")
+    head, tracks = split_tracks(tracks_text)
     report = [f"{name}: {p}" for name, body in tracks for p in check_track(body)]
 
     index = re.findall(r"^\| \[(.+?)\]\(#(.+?)\) \|", head, re.M)
@@ -63,7 +67,7 @@ def main():
     report += [f"broken anchor: #{a}" for a in sorted(linked - set(anchors))]
     report += [f"heading linked but repeated: #{a}" for a in sorted(linked) if anchors[a] > 1]
 
-    for link in re.findall(r"\]\(([^)#:]+)\)", (ROOT / "README.md").read_text(encoding="utf-8")):
+    for link in re.findall(r"\]\(([^)#:]+)\)", content):
         if not (ROOT / link).exists():
             report.append(f"README.md: broken link {link}")
     print("\n".join(report) or f"{len(tracks)} tracks OK")

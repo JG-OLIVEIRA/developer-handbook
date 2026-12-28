@@ -4,10 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Documentation-only repository of study tracks on programming topics, all in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. There are only two content documents, both in the root:
+Documentation-only repository of study tracks on programming topics, all in Brazilian Portuguese. There is no application code, build, or test suite; the only code is the two checking scripts of the `study-track` skill. There is only one content document, `README.md`, in the root, with two parts:
 
-- `README.md`: only what the project is and how to use it. It does not list the tracks: update it when the usage changes, not when a track does.
-- `CONTENT.md`: all the tracks, one per `##` heading. Do not create a directory or file per track.
+- The introduction: what the project is and how to use it. Update it when the usage changes, not when a track does.
+- `# Trilhas de estudo`, to the end of the file: all the tracks, one per `##` heading. Do not create a directory or file per track.
 
 ## Creating a study track
 
@@ -27,7 +27,7 @@ When the user wants to start a practical project, or asks for the PRD, requireme
 
 ## Track format
 
-- `CONTENT.md` starts with the legend and an index table (`Trilha`, `O que cobre`) with one row per track, in the same order as the tracks. When adding, renaming or reordering a track, update its row and anchor. Tracks are separated by `---`.
+- The `# Trilhas de estudo` part of `README.md` starts with the legend and an index table (`Trilha`, `O que cobre`) with one row per track, in the same order as the tracks. When adding, renaming or reordering a track, update its row and anchor. Tracks are separated by `---`.
 - Structure of a track: `## <Assunto>`, a one-line description, `### Ordem sugerida` (a sentence on the order and the table), the numbered `###` sections, and an optional "Leitura geral" at the end for material that fits no section. "Leitura geral" is not in the table.
 - Do not add a section listing the user's existing GitHub repositories, and do not mention them in the tracks. Treat what they cover as already implemented: suggest practical projects that are different from them.
 - An optional, unnumbered "Projetos práticos" section goes after the numbered sections and before "Leitura geral", and is not in the "Ordem sugerida" table. It has its own table (`Projeto`, `O que construir`, `Seções`), ordered from simplest to most complete, where `Seções` lists the section numbers each project practices; update them when sections are renumbered. Project names are in English kebab-case, in backticks (e.g. `mini-pix-psp`); descriptions are in Portuguese. The project code lives in separate repositories, never here.

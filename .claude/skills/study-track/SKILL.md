@@ -1,6 +1,6 @@
 ---
 name: study-track
-description: Creates or extends a study track in this repository end to end - scopes the subject, searches for videos, official documentation and unofficial readings, verifies every link, writes the track in CONTENT.md and suggests practical projects. Use when the user wants to learn or study a programming subject, asks for a "trilha de estudos", asks to add, replace or refresh materials, or wants the subjects of a GitHub repository they created added to the tracks (e.g. "quero aprender Redis", "crie uma trilha de Go", "adicione vídeos de Kafka", "criei um repo novo, adicione o assunto").
+description: Creates or extends a study track in this repository end to end - scopes the subject, searches for videos, official documentation and unofficial readings, verifies every link, writes the track in README.md and suggests practical projects. Use when the user wants to learn or study a programming subject, asks for a "trilha de estudos", asks to add, replace or refresh materials, or wants the subjects of a GitHub repository they created added to the tracks (e.g. "quero aprender Redis", "crie uma trilha de Go", "adicione vídeos de Kafka", "criei um repo novo, adicione o assunto").
 argument-hint: "[assunto | repositório do GitHub | repos]"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[assunto | repositório do GitHub | repos]"
 
 Subject: $ARGUMENTS (if empty, take it from the conversation; if it is not there either, ask).
 
-All tracks are in `CONTENT.md`, one per `##` heading. `CLAUDE.md` defines the track format. This skill defines the process. Tracks are written in Brazilian Portuguese.
+All tracks are in `README.md`, under `# Trilhas de estudo`, one per `##` heading. `CLAUDE.md` defines the track format. This skill defines the process. Tracks are written in Brazilian Portuguese.
 
 ## 0. Start from a GitHub repository
 
@@ -30,7 +30,7 @@ The repository is only the source of the subject: never name, link or describe i
 
 ## 1. Scope
 
-- List the headings of `CONTENT.md` (`grep -nE '^##' CONTENT.md`) and read any related track. The file is long: read only the line range you need.
+- List the headings of `README.md` (`grep -nE '^#' README.md`; the tracks start after `# Trilhas de estudo`) and read any related track. The file is long: read only the line range you need.
 - If a track already covers the subject, extend it. Frameworks go in their language's track, and specific patterns in the broader subject's track. Create a new track only when neither fits.
 - Ask the user only if the subject is too broad to scope, or if their level or goal would change the selection. Otherwise proceed.
 - Draft the sections, usually 3 to 9, from fundamentals to implementation. Each one relies only on earlier ones.
@@ -66,11 +66,11 @@ Pick 2 to 4 materials per section: a video, an official reading and, when it add
 
 ## 4. Write
 
-- Write the track in `CONTENT.md` in the format from `CLAUDE.md`, using the "Java" track as a model. Place a new track next to the related ones and add its row to the index table at the top. Edit only that track: never rewrite the whole file.
+- Write the track in `README.md` in the format from `CLAUDE.md`, using the "Java" track as a model. Place a new track next to the related ones and add its row to the index table under `# Trilhas de estudo`. Edit only that track: never rewrite the whole file.
 - Add "Projetos práticos" with 3 to 5 projects, from simplest to most complete. The last one should cover most of the track. Each needs a concrete result and a real difficulty of the subject, not only a CRUD.
 - Projects must not repeat what the user has already built. If `gh` is available, `gh repo list --limit 100 --json name,description` shows the logged-in user's repositories. Use it only to avoid repetition, and never mention those repositories in the track.
 - When extending a track, renumber the sections in the headings, the table, the anchors, the order sentence and the `Seções` column of the projects.
-- Do not list the track in `README.md`: it only explains the project and how to use it.
+- Do not change the introduction of `README.md`, above `# Trilhas de estudo`: it only explains the project and how to use it.
 
 ## 5. Check and report
 

@@ -2,7 +2,7 @@
 
 Usage: python check_links.py URL_OR_FILE [...]
 
-FILE#Track checks only the links of that track, e.g. "CONTENT.md#Java".
+FILE#Track checks only the links of that track, e.g. "README.md#Java".
 """
 import html
 import json
