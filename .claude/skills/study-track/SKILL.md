@@ -66,7 +66,7 @@ Pick 2 to 4 materials per section: a video, an official reading and, when it add
 
 ## 4. Write
 
-- Write the track in `README.md` in the format from `CLAUDE.md`, using the "Java" track as a model. Place a new track next to the related ones and add its row to the index table under `# Trilhas de estudo`. Edit only that track: never rewrite the whole file.
+- Write the track in `README.md` in the format from `CLAUDE.md`, using the "Java" track as a model. Place a new track next to the related ones and add its row to the index table under `## Índice`, at the start of the file. Edit only that track: never rewrite the whole file.
 - Add "Projetos práticos" with 3 to 5 projects, from simplest to most complete. The last one should cover most of the track. Each needs a concrete result and a real difficulty of the subject, not only a CRUD.
 - Projects must not repeat what the user has already built. If `gh` is available, `gh repo list --limit 100 --json name,description` shows the logged-in user's repositories. Use it only to avoid repetition, and never mention those repositories in the track.
 - When extending a track, renumber the sections in the headings, the table, the anchors, the order sentence and the `Seções` column of the projects.

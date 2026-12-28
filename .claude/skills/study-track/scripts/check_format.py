@@ -51,13 +51,13 @@ def check_track(text):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     content = (ROOT / "README.md").read_text(encoding="utf-8")
-    _, found, tracks_text = content.partition("\n" + TRACKS_HEADING)
+    intro, found, tracks_text = content.partition("\n" + TRACKS_HEADING)
     if not found:
         sys.exit(f"README.md: heading not found: {TRACKS_HEADING.strip()}")
-    head, tracks = split_tracks(tracks_text)
+    _, tracks = split_tracks(tracks_text)
     report = [f"{name}: {p}" for name, body in tracks for p in check_track(body)]
 
-    index = re.findall(r"^\| \[(.+?)\]\(#(.+?)\) \|", head, re.M)
+    index = re.findall(r"^\| \[(.+?)\]\(#(.+?)\) \|", intro, re.M)
     if index != [(name, anchor(name)) for name, _ in tracks]:
         report.append("the track index does not match the tracks, their order or their anchors")
 

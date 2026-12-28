@@ -1,12 +1,32 @@
 # Developer Handbook
 
-Trilhas de estudo sobre programação, com vídeos, documentação oficial, artigos e projetos práticos, em português sempre que possível. Todo o conteúdo está neste arquivo: **[ir para as trilhas](#trilhas-de-estudo)**.
+Trilhas de estudo sobre programação, com vídeos, documentação oficial, artigos e projetos práticos, em português sempre que possível. Todo o conteúdo está neste arquivo.
 
 As trilhas são criadas e mantidas com skills do [Claude Code](https://code.claude.com/docs): você diz o que quer aprender, e elas pesquisam os materiais, conferem cada link e escrevem a trilha. Outra skill cria a documentação inicial dos projetos práticos.
 
+## Índice
+
+| Trilha | O que cobre |
+|--------|-------------|
+| [Fundamentos de backend](#fundamentos-de-backend) | A base comum a qualquer backend: internet, Git, estilos de API, HTTPS, cache HTTP, senhas, tempo real e servidores web. |
+| [Java](#java) | A linguagem Java e suas principais APIs, o build com Maven e Gradle, APIs REST com Spring Boot e Quarkus, persistência com JPA e interfaces gráficas com JavaFX. |
+| [Bancos de dados](#bancos-de-dados) | Modelagem relacional, transações, índices, bancos NoSQL, busca textual e distribuição de dados. |
+| [Testes e qualidade de software](#testes-e-qualidade-de-software) | Testes automatizados e qualidade de código em Java, do TDD aos testes de carga e benchmarks. |
+| [Concorrência em Java](#concorrência-em-java) | Threads, sincronização, execução assíncrona, virtual threads e programação reativa em Java. |
+| [Desenvolvimento web](#desenvolvimento-web) | Desenvolvimento web, do JavaScript puro ao React e ao Next.js com Supabase. |
+| [Arquitetura de software](#arquitetura-de-software) | Princípios e padrões de projeto, estilos de arquitetura, modelagem de domínio e organização do código, com exemplos em Java e Spring Boot. |
+| [Segurança de APIs](#segurança-de-apis) | Segurança de APIs com Spring Boot. |
+| [Mensageria](#mensageria) | Comunicação assíncrona com RabbitMQ e Kafka em Spring Boot. |
+| [Microsserviços](#microsserviços) | Microsserviços com Spring Boot: gateway, resiliência e observabilidade. |
+| [DevOps](#devops) | Containers, CI/CD, Kubernetes e infraestrutura como código na AWS. |
+| [System design](#system-design) | Como projetar sistemas escaláveis, disponíveis e resilientes, dos conceitos aos estudos de caso. |
+| [IA com Java](#ia-com-java) | Como integrar modelos de linguagem a aplicações Java com LangChain4j: RAG, agentes, MCP, segurança e observabilidade. |
+| [Python](#python) | Python, dos fundamentos aos dashboards com Streamlit. |
+| [Claude Code](#claude-code) | O Claude Code, do primeiro projeto às extensões. |
+
 ## Como estudar
 
-1. Escolha uma trilha na [tabela de trilhas](#trilhas-de-estudo).
+1. Escolha uma trilha na [tabela do índice](#índice).
 2. Siga a "Ordem sugerida" da trilha, dos fundamentos à implementação. Vídeos têm 🎥, leituras têm 📄, e `PT` ou `EN` indica o idioma.
 3. Em "Projetos práticos", escolha um projeto. A coluna `Seções` mostra o que estudar antes dele.
 
@@ -44,27 +64,9 @@ python .claude/skills/study-track/scripts/check_links.py "README.md#Java"
 
 # Trilhas de estudo
 
-Escolha uma trilha na tabela e siga a "Ordem sugerida" dela.
+Escolha uma trilha no [índice](#índice) e siga a "Ordem sugerida" dela.
 
 **Legenda:** 🎥 vídeo · 📄 leitura · `PT` em português · `EN` em inglês
-
-| Trilha | O que cobre |
-|--------|-------------|
-| [Fundamentos de backend](#fundamentos-de-backend) | A base comum a qualquer backend: internet, Git, estilos de API, HTTPS, cache HTTP, senhas, tempo real e servidores web. |
-| [Java](#java) | A linguagem Java e suas principais APIs, o build com Maven e Gradle, APIs REST com Spring Boot e Quarkus, persistência com JPA e interfaces gráficas com JavaFX. |
-| [Bancos de dados](#bancos-de-dados) | Modelagem relacional, transações, índices, bancos NoSQL, busca textual e distribuição de dados. |
-| [Testes e qualidade de software](#testes-e-qualidade-de-software) | Testes automatizados e qualidade de código em Java, do TDD aos testes de carga e benchmarks. |
-| [Concorrência em Java](#concorrência-em-java) | Threads, sincronização, execução assíncrona, virtual threads e programação reativa em Java. |
-| [Desenvolvimento web](#desenvolvimento-web) | Desenvolvimento web, do JavaScript puro ao React e ao Next.js com Supabase. |
-| [Arquitetura de software](#arquitetura-de-software) | Princípios e padrões de projeto, estilos de arquitetura, modelagem de domínio e organização do código, com exemplos em Java e Spring Boot. |
-| [Segurança de APIs](#segurança-de-apis) | Segurança de APIs com Spring Boot. |
-| [Mensageria](#mensageria) | Comunicação assíncrona com RabbitMQ e Kafka em Spring Boot. |
-| [Microsserviços](#microsserviços) | Microsserviços com Spring Boot: gateway, resiliência e observabilidade. |
-| [DevOps](#devops) | Containers, CI/CD, Kubernetes e infraestrutura como código na AWS. |
-| [System design](#system-design) | Como projetar sistemas escaláveis, disponíveis e resilientes, dos conceitos aos estudos de caso. |
-| [IA com Java](#ia-com-java) | Como integrar modelos de linguagem a aplicações Java com LangChain4j: RAG, agentes, MCP, segurança e observabilidade. |
-| [Python](#python) | Python, dos fundamentos aos dashboards com Streamlit. |
-| [Claude Code](#claude-code) | O Claude Code, do primeiro projeto às extensões. |
 
 ---
 
