@@ -57,7 +57,7 @@ def main():
     _, tracks = split_tracks(tracks_text)
     report = [f"{name}: {p}" for name, body in tracks for p in check_track(body)]
 
-    index = re.findall(r"^\| \[(.+?)\]\(#(.+?)\) \|", intro, re.M)
+    index = re.findall(r"^- \[(.+?)\]\(#(.+?)\): \S", intro, re.M)
     if index != [(name, anchor(name)) for name, _ in tracks]:
         report.append("the track index does not match the tracks, their order or their anchors")
 
